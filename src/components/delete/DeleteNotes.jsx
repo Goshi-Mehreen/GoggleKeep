@@ -3,10 +3,7 @@ import { Box, Grid } from "@mui/material";
 
 import { styled } from "@mui/material/styles";
 //components
-
 import DeleteNote from "./DeleteNote";
-
-
 import { DataContext } from "../../context/DataProvider";
 const DrawerHeader = styled("div")(({ theme }) => ({
   ...theme.mixins.toolbar,

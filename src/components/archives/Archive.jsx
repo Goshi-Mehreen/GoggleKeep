@@ -23,7 +23,7 @@ const Archive = ({ note }) => {
     setNotes((prevArr) => [note, ...prevArr]);
   };
   const deleteNote = (note) => {
-    const updatedNotes = notes.filter((data) => data.id !== note.id);
+    const updatedNotes = archiveNotes.filter((data) => data.id !== note.id);
     setArchiveNotes(updatedNotes);
     setDeleteNotes((prevArr) => [note, ...prevArr]);
   };
@@ -36,16 +36,18 @@ const Archive = ({ note }) => {
       </CardContent>
 
       <CardActions>
+
+        <Delete
+          fontSize="small"
+          //style={{ marginLeft: 'auto' }}
+          onClick={() => deleteNote(note)}
+        /> 
         <UnarchiveOutlined
           fontSize="small"
           style={{ marginLeft: "auto" }}
           onClick={() => UnarchiveNote(note)}
         />
-        <Delete
-          fontSize="small"
-          //style={{ marginLeft: 'auto' }}
-          onClick={() => deleteNote()}
-        />
+        
       </CardActions>
     </StyledCard>
   );

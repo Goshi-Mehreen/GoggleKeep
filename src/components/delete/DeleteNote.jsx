@@ -1,9 +1,10 @@
 import { Card, CardContent, CardActions, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { RestoreFromTrashOutlined as Restore, DeleteForeverOutlined as Delete } from '@mui/icons-material';
+import { RestoreFromTrashOutlined as Restore, DeleteForeverOutlined as Delete, Archive } from '@mui/icons-material';
 
 import { useContext } from "react";
 import { DataContext } from "../../context/DataProvider";
+import { useNavigate } from "react-router-dom";
 
 const StyledCard = styled(Card)`
   width: 240px;
@@ -13,13 +14,20 @@ const StyledCard = styled(Card)`
   border-radius: 8px;
 `;
 const DeleteNote = ({ deleteNote}) => {
-  const { deleteNotes, setNotes, setDeleteNotes } =
+  const { deleteNotes, setNotes, setDeleteNotes,setAcrchiveNotes } =
     useContext(DataContext);
 
+
+const navigate = useNavigate();
   const restoreNote = (deleteNote) => {
+
+    console.log("Restore clicked:", deleteNote);
+  console.log("Deleted notes:", deleteNotes);
+
     const updatedNotes = deleteNotes.filter((data) => data.id !== deleteNote.id);
     setDeleteNotes(updatedNotes);
-    setNotes((prevArr) => [note, ...prevArr]);
+    setNotes(prevArr => [deleteNote, ...prevArr]);
+     navigate("/");
   };
   const removeNote = (deleteNote) => {
     const updatedNotes = deleteNotes.filter((data) => data.id !== deleteNote.id);
@@ -36,13 +44,22 @@ const DeleteNote = ({ deleteNote}) => {
       <CardActions>
         <Delete
           fontSize="small"
-          style={{ marginLeft: "auto" }}
+         // style={{ marginLeft: "auto" }}
           onClick={() => removeNote(deleteNote)}
         />
-        <Restore
+        <Archive
           fontSize="small"
+
+          
+         
+
           //style={{ marginLeft: 'auto' }}
-          onClick={() => restoreNote(deleteNote)}
+          onClick={() =>
+          {
+            console.log("Restore icon clicked");
+
+          
+            restoreNote(deleteNote)}}
         />
       </CardActions>
     </StyledCard>
